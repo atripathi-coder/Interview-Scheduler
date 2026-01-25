@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:6
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: 
+      context: ../backend  # Ensure this path is correct
+      dockerfile: ../docker/Dockerfile
+    container_name: weekday-backend
+    image: weekday-backend
+    ports:
+      - "5001:5000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/weekday
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
